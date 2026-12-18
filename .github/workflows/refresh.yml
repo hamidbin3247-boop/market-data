@@ -1,1 +1,56 @@
-
+# Market data robot: runs the engine on GitHub's computers on the IST market timetable and saves the
+# results to the "data" branch of this repository. Times below are UTC (IST minus 5:30).
+name: refresh-data
+on:
+  workflow_dispatch: {}            # "Run workflow" button, for a manual refresh
+  schedule:
+    - cron: "45 2 * * 1-5"         # 08:15 IST  full: market + stocks + news + brief
+    - cron: "40 10 * * 1-5"        # 16:10 IST  full
+    - cron: "45 3-9 * * 1-5"       # 09:15-15:15 IST hourly: market snapshot
+    - cron: "0 17 * * 1-6"         # 22:30 IST  mutual fund NAVs
+permissions:
+  contents: write
+concurrency: { group: refresh, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Kolkata
+      MY_SYMBOLS: ${{ secrets.MY_SYMBOLS }}   # optional: your holdings/watchlist, comma separated
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Unpack engine
+        run: unzip -q -o engine.zip && pip install -q -r requirements.txt
+      - name: Bring back the previous data (keeps history such as the recommendation log)
+        run: |
+          mkdir -p app/public/data
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch -q --depth 1 origin data
+            git archive FETCH_HEAD | tar -x -C app/public/data
+          fi
+      - name: Refresh
+        run: |
+          S="${{ github.event.schedule }}"
+          if [ "$S" = "0 17 * * 1-6" ]; then
+            python -m engine refresh mf
+          elif [ "$S" = "45 3-9 * * 1-5" ]; then
+            python -m engine refresh market
+          else
+            python -m engine refresh all --extra "$MY_SYMBOLS"
+            python -m engine refresh mf || true
+          fi
+      - name: Save to the data branch (replaced each run, so the repository stays small)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd app/public/data
+          date -u +%Y-%m-%dT%H:%M:%SZ > last_run.txt
+          git init -q && git checkout -q -b data
+          git config user.name "data-robot" && git config user.email "data-robot@users.noreply.github.com"
+          git add -A && git commit -q -m "data $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data
