@@ -1,0 +1,52 @@
+{
+ "generated_at": "2026-12-25T16:56:20+05:30",
+ "probes": {
+  "quote": {
+   "url": "/api/quote-equity?symbol=SUZLON",
+   "status": 403,
+   "type": "text/html",
+   "start": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;www&#46;nseindia&#46;com&#47;api&#47;quote&#45;equity&#63;\" on this server.<P>\nReference&#32;&#35;18&#46;c651c317&#46;1798197981&#46;937a5a3\n<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;c651c317&#46;1798197981&#46;937a5a3</P>\n</BODY>\n</HTML>\n"
+  },
+  "quote_next": {
+   "url": "/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=SUZLON",
+   "status": 200,
+   "type": "application/json",
+   "start": "{\"equityResponse\":[{\"orderBook\":{\"buyPrice1\":0,\"buyQuantity1\":0,\"buyPrice2\":0,\"buyQuantity2\":0,\"buyPrice3\":0,\"buyQuantity3\":0,\"buyPrice4\":0,\"buyQuantity4\":0,\"buyPrice5\":0,\"buyQuantity5\":0,\"sellPrice1\":0,\"sellQuantity1\":0,\"sellPrice2\":0,\"sellQuantity2\":0,\"sellPrice3\":0,\"sellQuantity3\":0,\"sellPrice4\":0,\"sellQuantity4\":0,\"sellPrice5\":0,\"sellQuantity5\":0,\"lastPrice\":31,\"totalBuyQuantity\":0,\"totalSellQuantity\":0,\"perBuyQty\":0,\"perSellQty\":0},\"metaData\":{\"identifier\":\"SUZLONEQN\",\"companyName\":\"Suzlon Energy Limited\",\"isinCode\":\"INE040H01021\",\"symbol\":\"SUZLON\",\"series\":\"EQ\",\"marketType\":\"N\",\"open\":31.3,\"dayHigh\":31.54,\"dayLow\":31,\"previousClose\":31.3,\"averagePrice\":31.18,\"change\":-0.3,\"basePrice\":31.3,\"closePrice\":31,\"indicativeClose\":0,\"ic_change\":0,\"ic_pchange\":0,\"spoChange\":0,\"spoPchange\":0,\"symbolStatus\":\"NM\",\"adjPrice\":0,\"iep\":0,\"ieq\":0,\"casStatus\":false,\"finalCTSVWAP\":31.05,\"isCasSymbol\":true,\"pChange\":-0.96},\"tradeInfo\":{\"totalTradedVolume\":45882912,\"totalTradedValue\":1430629196.16,\"series\":\"EQ\",\"lastPrice\":31,\"issuedSize\":13747107587,\"basePrice\":31.3,\"ffmc\":376164909313.03,\"faceValue\":2,\"impactCost\":0.03,\"deliveryToTradedQuantity\":34.79,\"applicableMargin\":18.14,\"marketLot\":null,\"quantitytraded\":45882912,\"deliveryquantity\":15961835,\"totalMarketCap\":426160335197,\"secwisedelposdate\":\"24-Dec-2026 00:00:00\"},\"priceInfo\":{\"yearHightDt\":\"19-Jun-2026 00:00:00\",\"yearLowDt\":\"22-Dec-2026 00:00:00\",\"yearHigh\":60.45,\"yearLow\":30.53,\"cmDailyVolatility\":\"2.28\",\"cmAnnualVolatility\":\"43.56\",\"tickSize\":0.01,\"inav\":0,\"isINav\":\"False\",\"nav\":null,\"navDate\":null,\"priceBand\":\"30.13-31.99\",\"ppriceBand\":\"No Band\"},\"secInfo\":{\"secStatus\":\"Listed\",\"listingDate\":\"19-Oct-2005 00:00:00\",\"pdSectorInd\":\"NIFTY 500                                         \",\"pdSectorPe\":\"19.47\",\"pdSymbolPe\":\"18.86\",\"isSuspended\":\"Active\",\"basicIndustry\":\"Heavy Electrical Equipment\",\"index\":\"Nifty Midcap 50\",\"deliveryQuantity\":\"15961835\",\"deliveryTotradedQuantity\":\"34.79\",\"securityvar\":\"14.64\",\"indexvar\":\"0\",\"extremelossMargin\":\"3.5\",\"varMargin\":\"14.64\",\"adhocMargin\":\"0\",\"applicableMargin\":\"18.14\",\"bondType\":null,\"issueDesc\":\"Suzlon Energy Limited\",\"issueDate\":null,\"maturityDate\":null,\"couponRate\":null,\"nxtIpDate\":null,\"creditRating\":null,\"macro\":\"Industrials\",\"sector\":\"Capital Goods\",\"industryInfo\":\"Electrical Equipment\",\"indexList\":[\"NIFTY MIDCAP 50\",\"NIFTY 1000\",\"NIFTY 200\",\"NIFTY 500\",\"NIFTY CAPITAL GOODS\",\"NIFTY ENERGY\",\"NIFTY INDIA FPI 150\",\"NIFTY INDIA INFRASTRUCTURE & LOGISTICS\",\"NIFTY INDIA MANUFACTURING\",\"NIFTY INFRASTRUCTURE\",\"NIFTY LARGEMIDCAP 250\",\"NIFTY MIDCAP 100\",\"NIFTY MIDCAP 150\",\"NIFTY MIDCAP LIQUID 15\",\"NIFTY MIDCAP SELECT\",\"NIFTY MIDSMALLCAP 400\",\"NIFTY MIDSMALLCAP400 50:50\",\"NIFTY MIDSMALLCAP400 MOMENTUM QUALITY 100\",\"NIFTY NEXT 100\",\"NIFTY TOTAL MARKET\",\"NIFTY1000 EQUAL WEIGHT\",\"NIFTY500 AHIMSA\",\"NIFTY500 EQUAL WEIGHT\",\"NIFTY500 LARGEMIDSMALL EQUAL-CAP WEIGHTED\",\"NIFTY500 MULTICAP 50:25:25\",\"NIFTY500 MULTICAP INDIA MANUFACTURING 50:30:20\",\"NIFTY500 MULTICAP INFRASTRUCTURE 50:30:20\",\"NIFTY500 QUALITY 50\",\"NIFTY500 SHARIAH\"],\"boardStatus\":\"Main\",\"tradingSegment\":\"Normal Market\",\"sessionNo\":null,\"classShare\":\"Equity\",\"nameOfComplianceOfficer\":null,\"casEligible\":\"Eligible in CAS\",\"mainCatagory\":null,\"subCatagory\":null,\"sddcompliance\":null},\"lastUpdateTime\":\"24-Dec-2026 16:00:00\"}]}"
+  },
+  "trade_next": {
+   "url": "/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolTradeInfo&marketType=N&series=EQ&symbol=SUZLON",
+   "status": 400,
+   "type": "application/json",
+   "start": "{\"error\":\"Invalid function: getSymbolTradeInfo\"}"
+  },
+  "index": {
+   "url": "/api/equity-stockIndices?index=NIFTY%2050",
+   "status": 404,
+   "type": "text/html; charset=utf-8",
+   "start": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0\" />\n<title>\n    NSE - Page Not Found\n</title>\n<meta name=\"description\" content=\"\" />\n<meta name=\"keywords\" content=\"NSE - P"
+  },
+  "index_next": {
+   "url": "/api/NextApi/apiClient?functionName=getIndexData&&type=All",
+   "status": 200,
+   "type": "application/json",
+   "start": "{\"data\":[{\"indexName\":\"NIFTY 50\",\"open\":25490.45,\"high\":25496.25,\"low\":25253,\"last\":25280.4,\"previousClose\":25526,\"percChange\":-0.96,\"yearHigh\":26373.2,\"yearLow\":22179.9,\"timeVal\":\"24-Dec-2026 15:40\",\"constituents\":null,\"indicativeClose\":25267.85,\"icChange\":-258.15,\"icPerChange\":-1.01,\"isConstituents\":\"Y\",\"indicativeCASValue\":0,\"iicChange\":0,\"iicPerChange\":0,\"casStatus\":false,\"indStatus\":\"CLOSE\"},"
+  },
+  "gainers": {
+   "url": "/api/live-analysis-variations?index=gainers",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "start": "{\"legends\":[[\"NIFTY\",\"NIFTY 50\"],[\"BANKNIFTY\",\"BANK NIFTY\"],[\"NIFTYNEXT50\",\"NIFTY NEXT 50\"],[\"SecGtr20\",\"Securities > Rs 20\"],[\"SecLwr20\",\"Securities < Rs 20\"],[\"FOSec\",\"F&O Securities\"],[\"allSec\",\"All Securities\"]],\"NIFTY\":{\"data\":[{\"symbol\":\"ADANIENT\",\"series\":\"EQ\",\"open_price\":2264,\"high_price\":2322.5,\"low_price\":2249,\"ltp\":2286.8,\"nearWKH\":29.528505392912173,\"nearWKL\":-30.45065601825442,\"prev_"
+  }
+ },
+ "cookies": [
+  "AKA_A2",
+  "_abck",
+  "ak_bmsc",
+  "ak_bmsc",
+  "bm_mi",
+  "bm_sv",
+  "bm_sz",
+  "browse-url",
+  "nsit"
+ ]
+}
